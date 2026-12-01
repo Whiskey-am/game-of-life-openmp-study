@@ -1,0 +1,267 @@
+@font-face {
+  font-family: "Inter";
+  src: url("https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1")
+    format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --page-bg: #f1f5f9;
+  --panel-bg: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --link: #1d4ed8;
+  --visited: #5b21b6;
+  --hover: #1e3a8a;
+  --active: #9a3412;
+  --current-bg: #dbeafe;
+  --focus: #1d4ed8;
+}
+
+body {
+  margin: 0;
+  background-color: var(--page-bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+header,
+main,
+footer {
+  width: min(calc(100% - 2rem), 68rem);
+  margin-inline: auto;
+}
+
+header {
+  padding-block: 2.5rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+header > p,
+footer {
+  color: var(--muted);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.5rem;
+}
+
+main > section {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+main > section > :last-child {
+  margin-bottom: 0;
+}
+
+main > nav {
+  grid-column: 1 / -1;
+}
+
+footer {
+  padding-block: 1rem 2rem;
+  border-top: 1px solid var(--border);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.075rem;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  text-underline-offset: 0.18em;
+}
+
+a:link {
+  color: var(--link);
+}
+
+a:visited {
+  color: var(--visited);
+}
+
+a:hover {
+  color: var(--hover);
+  text-decoration-thickness: 0.14em;
+}
+
+a:active {
+  color: var(--active);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.35rem 0.7rem;
+}
+
+nav a[aria-current="page"] {
+  background-color: var(--current-bg);
+  color: var(--text);
+  border-radius: 0.4rem;
+  font-weight: 700;
+}
+
+.board-example {
+  margin: 1.25rem 0;
+}
+
+.board-example img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  padding-bottom: 0.5rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+th,
+td {
+  padding: 0.5rem 0.35rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+tbody + tbody tr:first-child > * {
+  border-top: 2px solid var(--border);
+}
+
+@media (min-width: 56rem) {
+  main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-bg: #0b1120;
+    --panel-bg: #111c30;
+    --text: #e2e8f0;
+    --muted: #b6c2d3;
+    --border: #334155;
+    --link: #93c5fd;
+    --visited: #d8b4fe;
+    --hover: #dbeafe;
+    --active: #fdba74;
+    --current-bg: #253e69;
+    --focus: #93c5fd;
+  }
+}
+
+.runtime-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.runtime-controls select {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background-color: var(--panel-bg);
+  color: var(--text);
+  font: inherit;
+}
+
+#runtime-bars {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+#runtime-bars li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.runtime-track {
+  background-color: var(--current-bg);
+  border-radius: 0.25rem;
+}
+
+.runtime-fill {
+  display: block;
+  height: 0.65rem;
+  border-radius: inherit;
+  background-color: var(--link);
+}
+
+.chart-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment | When Does Parallelism Pay Off?</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+</head>
+<body>
+  <header id="top">
+    <h1>How I Ran the Experiment</h1>
+    <p>An OpenMP study using Conway’s Game of Life.</p>
+
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="experiment.html" aria-current="page">Experiment</a></li>
+        <li><a href="results.html">Results</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>How the Threads Share the Work</h2>
+      <p>
+        To compute one generation, my program updates every cell on the grid.
+        OpenMP divides the rows among the threads. In the example below,
+        one thread computes the top three rows while the other computes
+        the bottom three.
+      </p>
+
+      <figure class="board-example">
+        <img
+          src="images/row-partition.svg"
+          width="340"
+          height="170"
+          alt="A six-row grid with the top three rows assigned to Thread 1 and the bottom three to Thread 2."
+        >
+        <figcaption>A small example of how two threads can divide the rows.</figcaption>
+      </figure>
+
+      <p>
+        The program uses two grids. All threads read from the current grid
+        and write their updated cells to a second grid. After every thread
+        finishes its assigned rows, the two grids swap roles. This way,
+        every cell uses neighbors from the same generation.
+      </p>
+    </section>
+
+    <section>
+      <h2>What I Measured</h2>
+      <p>
+        I tested each grid size with 1, 2, 5, 10, and 20 threads. Each run
+        simulated 1,000 generations. I timed the simulation after the input
+        grid was loaded and stopped the timer before saving the final grid.
+      </p>
+
+      <table>
+        <caption>Number of runs for each thread count</caption>
+        <thead>
+          <tr>
+            <th scope="col">Grid size</th>
+            <th scope="col">Runs per thread count</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">10 × 10</th><td>5</td></tr>
+          <tr><th scope="row">100 × 100</th><td>5</td></tr>
+          <tr><th scope="row">1,000 × 1,000</th><td>4</td></tr>
+          <tr><th scope="row">10,000 × 10,000</th><td>1</td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        When I ran a configuration more than once, I used its average
+        runtime. To compare thread counts, I used the one-thread runtime
+        for the same grid size as the baseline.
+      </p>
+      <p><a href="results.html">Explore the measured runtimes</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>By Ziqi Wei · Web Design Final Project</p>
+    <p><a href="#top">Back to top</a></p>
+  </footer>
+</body>
+</html>
